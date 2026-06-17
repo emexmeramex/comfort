@@ -1,0 +1,392 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tsitsi's Emergency Comfort Center ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffe6f2,#fff5fa,#ffeef8);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:850px;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.15);
+    text-align:center;
+    z-index:10;
+}
+
+h1{
+    color:#ff4d88;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#666;
+    margin-bottom:20px;
+}
+
+.buttons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-top:20px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    border-radius:12px;
+    padding:14px 18px;
+    transition:.3s;
+    font-size:15px;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.option{
+    background:#ffd6e7;
+}
+
+.emergency{
+    background:#ff4d88;
+    color:white;
+    margin-top:20px;
+    font-weight:bold;
+}
+
+#messageBox{
+    margin-top:25px;
+    min-height:150px;
+    padding:25px;
+    border-radius:15px;
+    background:#fff0f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-size:20px;
+    color:#444;
+    line-height:1.7;
+}
+
+#hugCounter{
+    margin-top:15px;
+    color:#ff4d88;
+    font-weight:bold;
+}
+
+.footer{
+    margin-top:25px;
+    color:#777;
+    font-style:italic;
+}
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popup-content{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    max-width:500px;
+    text-align:center;
+}
+
+.popup-content h2{
+    color:#ff4d88;
+    margin-bottom:10px;
+}
+
+.popup-content button{
+    background:#ff4d88;
+    color:white;
+    margin-top:15px;
+}
+
+.floating{
+    position:absolute;
+    font-size:28px;
+    pointer-events:none;
+    animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-800px) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.breathing{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#ffd6e7;
+    margin-bottom:15px;
+    animation:breathe 4s infinite;
+}
+
+@keyframes breathe{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.35);}
+    100%{transform:scale(1);}
+}
+
+.heartbeat{
+    animation:heartbeat 1s infinite;
+}
+
+@keyframes heartbeat{
+    0%{transform:scale(1);}
+    25%{transform:scale(1.15);}
+    50%{transform:scale(1);}
+    75%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+.star{
+    font-size:50px;
+    animation:twinkle 1.2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>❤️ Hey Bubah ❤️</h2>
+        <p>
+            This little corner of the internet was made just for you.
+            Whenever things feel heavy, come here and let this page remind
+            you how loved, valued and important you are. 🌸
+        </p>
+        <button onclick="closePopup()">Open Comfort Center</button>
+    </div>
+</div>
+
+<div class="container">
+
+<h1>❤️ Emergency Comfort Center ❤️</h1>
+
+<p class="subtitle">
+Choose whatever your heart needs right now 🌸
+</p>
+
+<div class="buttons">
+<button class="option" onclick="showComfort('crying')">😢 I'm Crying</button>
+<button class="option" onclick="showComfort('anxious')">😟 I'm Anxious</button>
+<button class="option" onclick="showComfort('hug')">🤗 I Need A Hug</button>
+<button class="option" onclick="showComfort('alone')">💭 I Feel Alone</button>
+<button class="option" onclick="showComfort('reminder')">❤️ I Need A Reminder</button>
+</div>
+
+<div id="messageBox">
+❤️ You're stronger than you think.
+</div>
+
+<button class="emergency" onclick="emergencyComfort()">
+🚨 Emergency Comfort Button
+</button>
+
+<div id="hugCounter">
+🤗 Hugs Sent To Tsitsi Today: 0
+</div>
+
+<div class="footer">
+Made with love ❤️
+</div>
+
+</div>
+
+<script>
+
+let hugs = localStorage.getItem("hugCount") || 0;
+
+document.getElementById("hugCounter").innerHTML =
+"🤗 Hugs Sent To Tsitsi Today: " + hugs;
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+const messages = {
+
+crying:[
+"💧 It's okay to cry. Even the strongest hearts need a moment to let everything out. ❤️",
+"🌸 You don't have to be strong every second of every day.",
+"🤍 Every tear is proof that you've been carrying a lot.",
+"❤️ Someone cares about every tear that falls."
+],
+
+anxious:[
+"✨ Take a slow breath in... and out.",
+"☁️ Not every thought deserves your energy.",
+"❤️ You've survived every difficult day so far.",
+"🌸 One step. One breath. One moment at a time."
+],
+
+hug:[
+"🤗 Virtual hug incoming. Please do not resist.",
+"❤️ You are now being squeezed by the warmest hug in existence.",
+"🤗💖 Comfort installed successfully.",
+"🌸 If teleportation existed, you'd be getting a real hug."
+],
+
+alone:[
+"❤️ Being alone and feeling alone are not the same thing.",
+"🌸 Someone is hoping you're okay right now.",
+"🤍 You matter more than you realize.",
+"✨ Even when life feels quiet, your story matters."
+],
+
+reminder:[
+"❤️ You are enough. Right now. As you are.",
+"🌸 You are intelligent, kind and resilient.",
+"✨ Bad days do not define your future.",
+"❤️ There are people who smile because you're in their lives."
+]
+
+};
+
+function getRandom(arr){
+return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function spawnEmojis(list,count){
+
+for(let i=0;i<count;i++){
+
+let emoji=document.createElement("div");
+
+emoji.className="floating";
+emoji.innerHTML=getRandom(list);
+
+emoji.style.left=Math.random()*100+"vw";
+emoji.style.top="90vh";
+
+document.body.appendChild(emoji);
+
+setTimeout(()=>{
+emoji.remove();
+},5000);
+}
+}
+
+function showComfort(type){
+
+let box=document.getElementById("messageBox");
+
+if(type==="anxious"){
+box.innerHTML=
+'<div class="breathing"></div>' +
+'<div>'+getRandom(messages[type])+'</div>';
+
+spawnEmojis(["✨","🌸","☁️"],20);
+}
+
+else if(type==="hug"){
+box.innerHTML=
+'<div style="font-size:50px;">🧸🤗❤️</div>' +
+'<div>'+getRandom(messages[type])+'</div>';
+
+spawnEmojis(["🤗","❤️","💖"],25);
+}
+
+else if(type==="alone"){
+box.innerHTML=
+'<div class="star">⭐</div><br>' +
+'<div>'+getRandom(messages[type])+'</div>';
+
+spawnEmojis(["⭐","✨"],20);
+}
+
+else if(type==="reminder"){
+box.innerHTML=
+'<div class="heartbeat">❤️</div><br>' +
+'<div>'+getRandom(messages[type])+'</div>';
+
+spawnEmojis(["❤️","💖","🌸"],25);
+}
+
+else{
+box.innerHTML=getRandom(messages[type]);
+spawnEmojis(["💧","❤️","🌸"],20);
+}
+
+}
+
+const emergencyMessages=[
+
+"🤗 Emergency Comfort Activated. Deploying unlimited hugs...",
+"🌸 The universe would like to remind you that you are loved.",
+"✨ Sadness detected. Initiating smile recovery sequence...",
+"❤️ Warning: Beautiful human detected. Handle with care.",
+"🌸 Better days are loading... ████████ 100%",
+"🤗 Mission Objective: Make Tsitsi Smile.",
+"❤️ You are stronger than this moment.",
+"🌸 You are loved more than you know."
+];
+
+function emergencyComfort(){
+
+document.getElementById("messageBox").innerHTML=
+"<h2>"+getRandom(emergencyMessages)+"</h2>";
+
+spawnEmojis(
+["❤️","🤗","🌸","✨","💖","⭐","🎉"],
+60
+);
+
+hugs++;
+
+localStorage.setItem("hugCount",hugs);
+
+document.getElementById("hugCounter").innerHTML=
+"🤗 Hugs Sent To Tsitsi Today: " + hugs;
+
+}
+
+</script>
+
+</body>
+</html>
+```
